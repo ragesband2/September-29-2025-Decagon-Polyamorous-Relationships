@@ -1,0 +1,313 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decagon Relationships Table</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            padding: 20px;
+            background-color: #e6f2ff;
+            margin: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #4a86e8;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+            cursor: pointer;
+        }
+
+        .content-area {
+            display: none;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-top: 1px solid #ddd;
+        }
+
+        .image-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            transition: filter 2s ease, box-shadow 2s ease;
+        }
+
+        .glow-effect {
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073, 0 0 40px #e60073;
+            }
+            to {
+                box-shadow: 0 0 20px #fff, 0 0 30px #ff4da6, 0 0 40px #ff4da6, 0 0 50px #ff4da6;
+            }
+        }
+
+        .description {
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .close-btn {
+            float: right;
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .audio-controls {
+            margin-top: 15px;
+        }
+
+        .play-button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .play-button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Decagon Polyamorous Relationships</h1>
+        
+        <table id="relationshipsTable">
+            <thead>
+                <tr>
+                    <th>Sides</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-type="circle">
+                    <td>1 x 10 = 100</td>
+                    <td>Circle Jowas sa isang ikot lang na decagon</td>
+                </tr>
+                <tr data-type="triangle">
+                    <td>2 x 10 = 20</td>
+                    <td>Isosceles or Hypotenuse, Pythagorean theorem triangle jowas sa dalawang ikot lang na decagon</td>
+                </tr>
+                <tr data-type="love-triangle">
+                    <td>3 x 10 = 30</td>
+                    <td>Love Triangle jowas tatlong ikot lang na decagon</td>
+                </tr>
+                <tr data-type="quadrilateral">
+                    <td>4 x 10 = 40</td>
+                    <td>Quadrilateral, square, rhombus, rectangle jowas sa apat na ikot na decagon</td>
+                </tr>
+                <tr data-type="pentagon">
+                    <td>5 x 10 = 50</td>
+                    <td>Pentagon, trapezoid jowas sa limang iniikutan na decagon</td>
+                </tr>
+                <tr data-type="hexagon">
+                    <td>6 x 10 = 60</td>
+                    <td>Hexagon jowas sa anim na ikutan na decagon</td>
+                </tr>
+                <tr data-type="heptagon">
+                    <td>7 x 10 = 70</td>
+                    <td>Heptagon jowas sa pitong iniikutan na decagon</td>
+                </tr>
+                <tr data-type="octagon">
+                    <td>8 x 10 = 80</td>
+                    <td>Octagon jowas sa walong ikot na decagon</td>
+                </tr>
+                <tr data-type="nonagon">
+                    <td>9 x 10 = 90</td>
+                    <td>Nonagon jowas sa siyam na ikot na decagon</td>
+                </tr>
+                <tr data-type="decagon">
+                    <td>10 x 10 = 100</td>
+                    <td>Decagon jowas sa sampung mga huling iniikutan na formulas ng mga decagon</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const tableRows = document.querySelectorAll('#relationshipsTable tbody tr');
+        let currentAudio = null;
+
+        // Define content for each row
+        const contentData = {
+            circle: {
+                title: "Circle Relationships",
+                description: "In a single rotation around a decagon, we observe 100 circular connections forming perfect loops. These represent harmonious, continuous relationships where energy flows seamlessly through the geometric structure.",
+                imageSeed: "circle-decagon"
+            },
+            triangle: {
+                title: "Triangle Relationships",
+                description: "With two rotations, we see 20 triangular formations based on the Pythagorean theorem. These represent stable, balanced connections that follow mathematical precision and geometric harmony.",
+                imageSeed: "pythagorean-triangle"
+            },
+            "love-triangle": {
+                title: "Love Triangle Dynamics",
+                description: "Three rotations reveal 30 love triangle configurations. These represent complex emotional connections where three entities form intricate bonds with unique dynamics and interactions.",
+                imageSeed: "love-triangle"
+            },
+            quadrilateral: {
+                title: "Quadrilateral Connections",
+                description: "Four rotations produce 40 quadrilateral shapes including squares, rhombi, and rectangles. These symbolize structured relationships with defined boundaries and equal proportions.",
+                imageSeed: "geometric-quadrilaterals"
+            },
+            pentagon: {
+                title: "Pentagonal Structures",
+                description: "Five rotations generate 50 pentagonal and trapezoidal formations. These represent more complex relational structures with five points of connection and varied angular relationships.",
+                imageSeed: "pentagon-trapezoid"
+            },
+            hexagon: {
+                title: "Hexagonal Networks",
+                description: "Six rotations create 60 hexagonal patterns. These symbolize interconnected networks where six elements form a complete, self-sustaining system with multiple pathways.",
+                imageSeed: "hexagon-pattern"
+            },
+            heptagon: {
+                title: "Heptagonal Complexity",
+                description: "Seven rotations yield 70 heptagonal arrangements. These represent increasingly complex relational systems with seven distinct connection points and intricate internal dynamics.",
+                imageSeed: "heptagon-complex"
+            },
+            octagon: {
+                title: "Octagonal Symmetry",
+                description: "Eight rotations produce 80 octagonal configurations. These symbolize highly symmetrical relationships with eight equal sides and balanced energy distribution.",
+                imageSeed: "octagon-symmetry"
+            },
+            nonagon: {
+                title: "Nonagonal Evolution",
+                description: "Nine rotations generate 90 nonagonal forms. These represent advanced relational evolution with nine vertices creating complex, almost circular structures.",
+                imageSeed: "nonagon-evolution"
+            },
+            decagon: {
+                title: "Decagonal Completeness",
+                description: "Ten full rotations complete the cycle with 100 decagonal formations. This represents the ultimate expression of polyamorous relationships within geometric perfection, where all elements find their place in a complete, harmonious system.",
+                imageSeed: "perfect-decagon"
+            }
+        };
+
+        // Function to speak text using Web Speech API
+        function speakText(text) {
+            if (currentAudio && !currentAudio.paused) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+            }
+            
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                speechSynthesis.speak(utterance);
+                currentAudio = utterance;
+            }
+        }
+
+        // Create content area dynamically
+        function createContentArea(type) {
+            const content = contentData[type];
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'content-area';
+            contentDiv.innerHTML = `
+                <button class="close-btn">Close</button>
+                <h2>${content.title}</h2>
+                <div class="image-container">
+                    <img src="https://picsum.photos/seed/${content.imageSeed}/400/300.jpg" alt="${content.title}">
+                </div>
+                <p class="description">${content.description}</p>
+                <div class="audio-controls">
+                    <button class="play-button" onclick="speakText('${content.description.replace(/'/g, "\\'")}')">Listen to Description</button>
+                </div>
+            `;
+            
+            // Add close functionality
+            const closeButton = contentDiv.querySelector('.close-btn');
+            closeButton.addEventListener('click', () => {
+                contentDiv.style.display = 'none';
+            });
+            
+            return contentDiv;
+        }
+
+        // Add click event listeners to table rows
+        tableRows.forEach(row => {
+            row.addEventListener('click', () => {
+                const type = row.getAttribute('data-type');
+                let contentArea = document.querySelector(`.content-area[data-type="${type}"]`);
+                
+                // If content area doesn't exist, create it
+                if (!contentArea) {
+                    contentArea = createContentArea(type);
+                    contentArea.setAttribute('data-type', type);
+                    document.querySelector('.container').appendChild(contentArea);
+                }
+                
+                // Show content area
+                contentArea.style.display = 'block';
+                
+                // Apply visual effects
+                const image = contentArea.querySelector('img');
+                image.classList.add('glow-effect');
+                
+                // Change hue/saturation every 2 seconds
+                let hueShift = 0;
+                const interval = setInterval(() => {
+                    hueShift += 30;
+                    image.style.filter = `hue-rotate(${hueShift}deg) saturate(1.5)`;
+                }, 2000);
+                
+                // Clear interval after 10 seconds
+                setTimeout(() => clearInterval(interval), 10000);
+                
+                // Speak description
+                speakText(contentData[type].description);
+            });
+        });
+    </script>
+</body>
+</html>
